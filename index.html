@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b45">
+  <title>S&S Automotive Solutions</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="appView" class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark small">S<span>&</span>S</div>
+        <div><strong>S&S AUTOMOTIVE</strong><small>SOLUTIONS</small></div>
+      </div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="invoices">▤ <span>Facturen</span></button>
+        <button class="nav-item" data-page="stock">▧ <span>Stock</span></button>
+        <button class="nav-item" data-page="customers">♙ <span>Klanten</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Instellingen & back-up</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="cloud-dot" style="background:#5ac18e"></span><span id="connectionLabel">Gegevens op dit toestel</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">BEDRIJFSBEHEER</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="user-chip" id="userLabel">Lokaal opgeslagen</span><button class="icon-btn" id="refreshBtn" title="Vernieuwen">↻</button></div>
+      </header>
+
+      <section id="page-dashboard" class="page">
+        <div class="welcome"><div><p class="eyebrow light">S&S AUTOMOTIVE SOLUTIONS</p><h2>Alles onder controle.</h2><p>Je bedrijfsactiviteiten op één plek.</p></div><div class="welcome-symbol">S&S</div></div>
+        <div class="stats">
+          <article class="stat"><span>Omzet totaal</span><strong id="statRevenue">€ 0,00</strong><small>Op basis van opgeslagen facturen</small></article>
+          <article class="stat"><span>Facturen</span><strong id="statInvoices">0</strong><small>Geregistreerde facturen</small></article>
+          <article class="stat"><span>Artikelen</span><strong id="statProducts">0</strong><small>In je stocklijst</small></article>
+          <article class="stat"><span>Lage voorraad</span><strong id="statLow">0</strong><small>2 stuks of minder</small></article>
+        </div>
+        <div class="section-head"><div><h2>Snelle acties</h2><p class="muted">Veelgebruikte functies</p></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="invoices"><b>＋</b><strong>Factuur maken</strong><small>Nieuwe verkoop registreren</small></button>
+          <button class="quick-card" data-go="stock"><b>▧</b><strong>Artikel toevoegen</strong><small>Stock en prijzen beheren</small></button>
+          <button class="quick-card" data-go="customers"><b>♙</b><strong>Klant toevoegen</strong><small>Klantgegevens bewaren</small></button>
+        </div>
+        <div class="section-head"><div><h2>Recente facturen</h2><p class="muted">Je laatst aangemaakte facturen</p></div></div>
+        <div id="recentInvoices" class="table-wrap empty">Nog geen facturen geregistreerd.</div>
+      </section>
+
+      <section id="page-invoices" class="page hidden">
+        <div class="section-head"><div><h2>Facturen</h2><p class="muted">Maak facturen en druk ze af of bewaar ze als PDF.</p></div><button id="newInvoiceBtn" class="primary">＋ Nieuwe factuur</button></div>
+        <div id="invoiceForm" class="panel hidden">
+          <div class="panel-head"><div><h3>Nieuwe factuur</h3><p class="muted">Vul de klant en factuurregels in.</p></div><button id="closeInvoice" class="icon-btn">×</button></div>
+          <div class="form-grid">
+            <label>Klant<select id="invoiceCustomer"><option value="">Selecteer klant</option></select></label>
+            <label>Factuurdatum<input id="invoiceDate" type="date"></label>
+            <label>Vervaldatum<input id="invoiceDue" type="date"></label>
+          </div>
+          <div class="section-head compact"><h3>Artikelen / werkzaamheden</h3><button id="addLine" class="secondary">＋ Regel toevoegen</button></div>
+          <div class="line-head"><span>Artikel</span><span>Aantal</span><span>Prijs excl.</span><span>Korting %</span><span>BTW %</span><span></span></div>
+          <div id="invoiceLines"></div>
+          <div class="invoice-total"><div><span>Subtotaal excl. btw</span><strong id="subtotal">€ 0,00</strong></div><div><span>BTW</span><strong id="vatTotal">€ 0,00</strong></div><div class="grand"><span>Totaal incl. btw</span><strong id="grandTotal">€ 0,00</strong></div></div>
+          <label>Opmerking<textarea id="invoiceNote" rows="2" placeholder="Optionele opmerking"></textarea></label>
+          <div class="form-actions"><button id="saveInvoice" class="primary">Factuur opslaan</button><button id="cancelInvoice" class="secondary">Annuleren</button></div>
+          <p id="invoiceMsg" class="message"></p>
+        </div>
+        <div id="invoiceList" class="table-wrap empty">Facturen worden hier weergegeven.</div>
+      </section>
+
+      <section id="page-stock" class="page hidden">
+        <div class="section-head"><div><h2>Stockbeheer</h2><p class="muted">Beheer artikelen, aankoopprijzen en verkoopprijzen.</p></div><button id="addProductBtn" class="primary">＋ Artikel toevoegen</button></div>
+        <div id="productForm" class="panel hidden">
+          <div class="panel-head"><h3>Nieuw artikel</h3><button id="closeProduct" class="icon-btn">×</button></div>
+          <div class="form-grid">
+            <label>Artikelnummer<input id="pSku" placeholder="OL-001"></label>
+            <label>Artikelnaam<input id="pName" placeholder="Motorolie 5W30"></label>
+            <label>Categorie<input id="pCategory" placeholder="Olie, filters, banden..."></label>
+            <label>Merk<input id="pBrand" placeholder="Merk"></label>
+            <label>Aankoopprijs excl. btw (€)<input id="pCost" type="number" min="0" step=".01"></label>
+            <label>Verkoopprijs excl. btw (€)<input id="pPrice" type="number" min="0" step=".01"></label>
+            <label>Beginvoorraad<input id="pQty" type="number" min="0" step="1" value="0"></label>
+            <label>Minimumvoorraad<input id="pMin" type="number" min="0" step="1" value="2"></label>
+          </div>
+          <div class="form-actions"><button id="saveProduct" class="primary">Artikel opslaan</button><button id="cancelProduct" class="secondary">Annuleren</button></div>
+          <p id="productMsg" class="message"></p>
+        </div>
+        <div id="stockTable" class="table-wrap empty">Nog geen artikelen toegevoegd.</div>
+      </section>
+
+      <section id="page-customers" class="page hidden">
+        <div class="section-head"><div><h2>Klanten</h2><p class="muted">Bewaar klantgegevens voor je facturen.</p></div><button id="addCustomerBtn" class="primary">＋ Klant toevoegen</button></div>
+        <div id="customerForm" class="panel hidden">
+          <div class="panel-head"><h3>Nieuwe klant</h3><button id="closeCustomer" class="icon-btn">×</button></div>
+          <div class="form-grid">
+            <label>Naam / bedrijfsnaam<input id="cName" placeholder="Naam klant"></label>
+            <label>E-mailadres<input id="cEmail" type="email" placeholder="klant@voorbeeld.be"></label>
+            <label>Telefoon<input id="cPhone" placeholder="Telefoonnummer"></label>
+            <label>BTW-nummer<input id="cVat" placeholder="BE..."></label>
+            <label class="wide">Adres<input id="cAddress" placeholder="Straat, nummer, postcode en gemeente"></label>
+          </div>
+          <div class="form-actions"><button id="saveCustomer" class="primary">Klant opslaan</button><button id="cancelCustomer" class="secondary">Annuleren</button></div>
+          <p id="customerMsg" class="message"></p>
+        </div>
+        <div id="customerTable" class="table-wrap empty">Nog geen klanten toegevoegd.</div>
+      </section>
+      <section id="page-settings" class="page hidden">
+        <div class="section-head"><div><h2>Instellingen & back-up</h2><p class="muted">Je bedrijfsgegevens blijven in de lokale opslag van deze browser op dit toestel.</p></div></div>
+        <div class="panel">
+          <h3>Bedrijfsgegevens op facturen</h3>
+          <div class="form-grid">
+            <label>Bedrijfsnaam<input id="bizName" value="S&S Automotive Solutions"></label>
+            <label>Telefoon<input id="bizPhone" placeholder="Telefoonnummer"></label>
+            <label>E-mail<input id="bizEmail" type="email" placeholder="E-mailadres"></label>
+            <label>BTW-nummer<input id="bizVat" placeholder="BE…"></label>
+            <label class="wide">Adres<input id="bizAddress" placeholder="Straat, nummer, postcode en gemeente"></label>
+            <label>IBAN<input id="bizIban" placeholder="BE…"></label>
+            <label>Betalingstermijn (dagen)<input id="bizTerms" type="number" min="0" value="14"></label>
+          </div>
+          <div class="form-actions"><button id="saveSettings" class="primary">Gegevens opslaan</button></div>
+        </div>
+        <div class="panel">
+          <h3>Back-up en terugzetten</h3><p class="muted">Maak regelmatig een back-upbestand en bewaar dat veilig. Bij verlies of wissel van toestel kan je dit bestand terugzetten.</p>
+          <div class="form-actions"><button id="exportBackup" class="primary">Back-up downloaden</button><button id="importBackupBtn" class="secondary">Back-up terugzetten</button><input id="importBackup" type="file" accept="application/json,.json" hidden></div>
+          <p class="tiny muted">Let op: verwijder je browsergegevens of wis je websitegegevens, dan kan de lokale administratie verdwijnen. Een back-up is daarom belangrijk.</p>
+        </div>
+      </section>
+      <footer>© S&S Automotive Solutions <span>Lokale bedrijfsomgeving · Offline-first</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

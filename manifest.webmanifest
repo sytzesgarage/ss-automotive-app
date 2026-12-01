@@ -1,0 +1,9 @@
+{
+  "name": "S&S Automotive Solutions",
+  "short_name": "S&S Automotive",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#142b45",
+  "icons": []
+}
