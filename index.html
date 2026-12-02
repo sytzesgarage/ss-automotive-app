@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142b45">
+  <meta name="theme-color" content="#c71920">
   <title>S&S Automotive Solutions</title>
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="app-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,7 +16,7 @@
   <div id="appView" class="app">
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-mark small">S<span>&</span>S</div>
+        <img class="brand-logo" src="ss-logo.png" alt="S&S Automotive Solutions">
         <div><strong>S&S AUTOMOTIVE</strong><small>SOLUTIONS</small></div>
       </div>
       <nav id="nav">
@@ -35,12 +38,15 @@
       </header>
 
       <section id="page-dashboard" class="page">
-        <div class="welcome"><div><p class="eyebrow light">S&S AUTOMOTIVE SOLUTIONS</p><h2>Alles onder controle.</h2><p>Je bedrijfsactiviteiten op één plek.</p></div><div class="welcome-symbol">S&S</div></div>
+        <div class="welcome"><div><p class="eyebrow light">S&S AUTOMOTIVE SOLUTIONS</p><h2>Alles onder controle.</h2><p>Je bedrijfsactiviteiten op één plek.</p></div><img class="welcome-logo" src="ss-logo.png" alt="S&S Automotive Solutions"></div>
         <div class="stats">
-          <article class="stat"><span>Omzet totaal</span><strong id="statRevenue">€ 0,00</strong><small>Op basis van opgeslagen facturen</small></article>
+          <article class="stat"><span>Omzet excl. btw</span><strong id="statRevenue">€ 0,00</strong><small>Op basis van opgeslagen facturen</small></article>
           <article class="stat"><span>Facturen</span><strong id="statInvoices">0</strong><small>Geregistreerde facturen</small></article>
           <article class="stat"><span>Artikelen</span><strong id="statProducts">0</strong><small>In je stocklijst</small></article>
-          <article class="stat"><span>Lage voorraad</span><strong id="statLow">0</strong><small>2 stuks of minder</small></article>
+          <article class="stat"><span>Lage voorraad</span><strong id="statLow">0</strong><small>Minimumvoorraad bereikt</small></article>
+          <article class="stat"><span>Inkoopwaarde verkocht</span><strong id="statCost">€ 0,00</strong><small>Op basis van inkoopprijs</small></article>
+          <article class="stat"><span>Brutowinst</span><strong id="statProfit">€ 0,00</strong><small>Exclusief btw</small></article>
+          <article class="stat"><span>Brutomarge</span><strong id="statMargin">0%</strong><small>Op actieve facturen</small></article>
         </div>
         <div class="section-head"><div><h2>Snelle acties</h2><p class="muted">Veelgebruikte functies</p></div></div>
         <div class="quick-grid">
@@ -55,7 +61,7 @@
       <section id="page-invoices" class="page hidden">
         <div class="section-head"><div><h2>Facturen</h2><p class="muted">Maak facturen en druk ze af of bewaar ze als PDF.</p></div><button id="newInvoiceBtn" class="primary">＋ Nieuwe factuur</button></div>
         <div id="invoiceForm" class="panel hidden">
-          <div class="panel-head"><div><h3>Nieuwe factuur</h3><p class="muted">Vul de klant en factuurregels in.</p></div><button id="closeInvoice" class="icon-btn">×</button></div>
+          <div class="panel-head"><div><h3 id="invoiceFormTitle">Nieuwe factuur</h3><p class="muted">Vul de klant en factuurregels in.</p></div><button id="closeInvoice" class="icon-btn">×</button></div>
           <div class="form-grid">
             <label>Klant<select id="invoiceCustomer"><option value="">Selecteer klant</option></select></label>
             <label>Factuurdatum<input id="invoiceDate" type="date"></label>
@@ -64,6 +70,7 @@
           <div class="section-head compact"><h3>Artikelen / werkzaamheden</h3><button id="addLine" class="secondary">＋ Regel toevoegen</button></div>
           <div class="line-head"><span>Artikel</span><span>Aantal</span><span>Prijs excl.</span><span>Korting %</span><span>BTW %</span><span></span></div>
           <div id="invoiceLines"></div>
+          <div class="form-grid invoice-discount-grid"><label>Extra factuurkorting (%)<input id="invoiceDiscountPercent" type="number" min="0" max="100" step="0.1" value="0"></label><label>Of extra korting (€ excl. btw)<input id="invoiceDiscountAmount" type="number" min="0" step="0.01" value="0"></label></div>
           <div class="invoice-total"><div><span>Subtotaal excl. btw</span><strong id="subtotal">€ 0,00</strong></div><div><span>BTW</span><strong id="vatTotal">€ 0,00</strong></div><div class="grand"><span>Totaal incl. btw</span><strong id="grandTotal">€ 0,00</strong></div></div>
           <label>Opmerking<textarea id="invoiceNote" rows="2" placeholder="Optionele opmerking"></textarea></label>
           <div class="form-actions"><button id="saveInvoice" class="primary">Factuur opslaan</button><button id="cancelInvoice" class="secondary">Annuleren</button></div>
@@ -75,7 +82,7 @@
       <section id="page-stock" class="page hidden">
         <div class="section-head"><div><h2>Stockbeheer</h2><p class="muted">Beheer artikelen, aankoopprijzen en verkoopprijzen.</p></div><button id="addProductBtn" class="primary">＋ Artikel toevoegen</button></div>
         <div id="productForm" class="panel hidden">
-          <div class="panel-head"><h3>Nieuw artikel</h3><button id="closeProduct" class="icon-btn">×</button></div>
+          <div class="panel-head"><h3 id="productFormTitle">Nieuw artikel</h3><button id="closeProduct" class="icon-btn">×</button></div>
           <div class="form-grid">
             <label>Artikelnummer<input id="pSku" placeholder="OL-001"></label>
             <label>Artikelnaam<input id="pName" placeholder="Motorolie 5W30"></label>
@@ -90,12 +97,16 @@
           <p id="productMsg" class="message"></p>
         </div>
         <div id="stockTable" class="table-wrap empty">Nog geen artikelen toegevoegd.</div>
+        <div class="section-head"><div><h2>Voorraadgeschiedenis</h2><p class="muted">Alle inboekingen, uitboekingen en factuurbewegingen.</p></div></div>
+        <div id="stockHistory" class="table-wrap empty">Nog geen voorraadbewegingen.</div>
+        <div class="section-head"><div><h2>Prijsgeschiedenis</h2><p class="muted">Eerdere aankoop- en verkoopprijzen per artikel.</p></div></div>
+        <div id="priceHistory" class="table-wrap empty">Nog geen prijswijzigingen.</div>
       </section>
 
       <section id="page-customers" class="page hidden">
         <div class="section-head"><div><h2>Klanten</h2><p class="muted">Bewaar klantgegevens voor je facturen.</p></div><button id="addCustomerBtn" class="primary">＋ Klant toevoegen</button></div>
         <div id="customerForm" class="panel hidden">
-          <div class="panel-head"><h3>Nieuwe klant</h3><button id="closeCustomer" class="icon-btn">×</button></div>
+          <div class="panel-head"><h3 id="customerFormTitle">Nieuwe klant</h3><button id="closeCustomer" class="icon-btn">×</button></div>
           <div class="form-grid">
             <label>Naam / bedrijfsnaam<input id="cName" placeholder="Naam klant"></label>
             <label>E-mailadres<input id="cEmail" type="email" placeholder="klant@voorbeeld.be"></label>
