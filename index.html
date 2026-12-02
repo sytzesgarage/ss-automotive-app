@@ -20,11 +20,11 @@
         <div><strong>S&S AUTOMOTIVE</strong><small>SOLUTIONS</small></div>
       </div>
       <nav id="nav">
-        <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
-        <button class="nav-item" data-page="invoices">▤ <span>Facturen</span></button>
-        <button class="nav-item" data-page="stock">▧ <span>Stock</span></button>
-        <button class="nav-item" data-page="customers">♙ <span>Klanten</span></button>
-        <button class="nav-item" data-page="settings">⚙ <span>Instellingen & back-up</span></button>
+        <button class="nav-item active" data-page="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Dashboard</span></button>
+        <button class="nav-item" data-page="invoices"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14.5 3.8V8H19M8 12h8M8 16h8"/></svg><span>Facturen</span></button>
+        <button class="nav-item" data-page="stock"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"/><path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21"/></svg><span>Stock</span></button>
+        <button class="nav-item" data-page="customers"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.7M17.2 14a5.7 5.7 0 0 1 4 5.4"/></svg><span>Klanten</span></button>
+        <button class="nav-item" data-page="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M19.2 13.8 21 15l-1.8 3.1-2.1-.7a7.8 7.8 0 0 1-1.7 1l-.3 2.2h-3.6l-.3-2.2a7.8 7.8 0 0 1-1.7-1l-2.1.7L5.6 15l1.8-1.2a7.2 7.2 0 0 1 0-2.1L5.6 10.5l1.8-3.1 2.1.7a7.8 7.8 0 0 1 1.7-1l.3-2.2h3.6l.3 2.2a7.8 7.8 0 0 1 1.7 1l2.1-.7 1.8 3.1-1.8 1.2a7.2 7.2 0 0 1 0 2.1Z"/></svg><span>Instellingen & back-up</span></button>
       </nav>
       <div class="sidebar-bottom">
         <span class="cloud-dot" style="background:#5ac18e"></span><span id="connectionLabel">Gegevens op dit toestel</span>
@@ -50,9 +50,9 @@
         </div>
         <div class="section-head"><div><h2>Snelle acties</h2><p class="muted">Veelgebruikte functies</p></div></div>
         <div class="quick-grid">
-          <button class="quick-card" data-go="invoices"><b>＋</b><strong>Factuur maken</strong><small>Nieuwe verkoop registreren</small></button>
-          <button class="quick-card" data-go="stock"><b>▧</b><strong>Artikel toevoegen</strong><small>Stock en prijzen beheren</small></button>
-          <button class="quick-card" data-go="customers"><b>♙</b><strong>Klant toevoegen</strong><small>Klantgegevens bewaren</small></button>
+          <button class="quick-card" data-go="invoices"><b class="quick-icon"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></b><strong>Factuur maken</strong><small>Nieuwe verkoop registreren</small></button>
+          <button class="quick-card" data-go="stock"><b class="quick-icon"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"/><path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21"/></svg></b><strong>Artikel toevoegen</strong><small>Stock en prijzen beheren</small></button>
+          <button class="quick-card" data-go="customers"><b class="quick-icon"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.7M17.2 14a5.7 5.7 0 0 1 4 5.4"/></svg></b><strong>Klant toevoegen</strong><small>Klantgegevens bewaren</small></button>
         </div>
         <div class="section-head"><div><h2>Recente facturen</h2><p class="muted">Je laatst aangemaakte facturen</p></div></div>
         <div id="recentInvoices" class="table-wrap empty">Nog geen facturen geregistreerd.</div>
