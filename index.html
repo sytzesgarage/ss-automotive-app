@@ -19,8 +19,8 @@
         <img class="brand-logo" src="ss-logo.png" alt="S&S Automotive Solutions">
         <div><strong>S&S AUTOMOTIVE</strong><small>SOLUTIONS</small></div>
       </div>
-      <nav id="nav"><button class="nav-item" data-page="quotes" aria-label="Offertes" title="Offertes"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8"/></svg></button>
-        <button class="nav-item active" data-page="dashboard" aria-label="Dashboard" title="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+      <nav id="nav">
+        <button class="nav-item active" data-page="dashboard" aria-label="Dashboard" title="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button><button class="nav-item" data-page="quotes" aria-label="Offertes" title="Offertes"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8"/></svg></button>
         <button class="nav-item" data-page="invoices" aria-label="Facturen" title="Facturen"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14.5 3.8V8H19M8 12h8M8 16h8"/></svg></button>
         <button class="nav-item" data-page="stock" aria-label="Stock" title="Stock"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"/><path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21"/></svg></button>
         <button class="nav-item" data-page="customers" aria-label="Klanten" title="Klanten"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.7M17.2 14a5.7 5.7 0 0 1 4 5.4"/></svg></button>
@@ -91,7 +91,7 @@
             <label>Aankoopprijs excl. btw (€)<input id="pCost" type="number" min="0" step=".01"></label>
             <label>Verkoopprijs excl. btw (€)<input id="pPrice" type="number" min="0" step=".01"></label>
             <label>Prijsfactor<input id="pFactor" type="number" min="0" step=".1" value="2.5"></label><button type="button" class="secondary" onclick="autoPrice()">Verkoopprijs berekenen</button><label>Beginvoorraad<input id="pQty" type="number" min="0" step="1" value="0"></label>
-            <label>Minimumvoorraad<input id="pMin" type="number" min="0" step="1" value="2"></label>
+            <label>Minimumvoorraad (leeg = uitgeschakeld)<input id="pMin" type="number" min="0" step="1" placeholder="Geen minimum"></label>
           </div>
           <div class="form-actions"><button id="saveProduct" class="primary">Artikel opslaan</button><button id="cancelProduct" class="secondary">Annuleren</button></div>
           <p id="productMsg" class="message"></p>
@@ -144,6 +144,6 @@
     </main>
   </div>
   <div id="toast" class="toast"></div>
-  <script src="app.js"></script><script src="garage.js"></script><script src="extra.js"></script>
+  <script src="app.js"></script><script src="garage.js"></script><script src="extra.js"></script><script src="update32.js"></script>
 </body>
 </html>
